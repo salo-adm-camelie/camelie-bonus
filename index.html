@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bônus Camelie">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FAF7F4">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23FAF7F4'/%3E%3Ctext x='256' y='320' text-anchor='middle' font-family='serif' font-size='280' font-weight='600' fill='%23C4A265'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23FAF7F4'/%3E%3Ctext x='256' y='320' text-anchor='middle' font-family='serif' font-size='280' font-weight='600' fill='%23C4A265'%3EC%3C/text%3E%3C/svg%3E">
+<title>Bônus Camelie</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#FAF7F4;--card:#FFFFFF;--gold:#C4A265;--gold-light:#E8D5B0;
+  --gold-dark:#9A7B3F;--text:#2C2421;--text-muted:#8A7D76;--border:#EDE7E1;
+  --premium:#1E1E1E;--premium-gold:#D4AF37;
+  --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:-webkit-fill-available}
+body{
+  min-height:100vh;min-height:-webkit-fill-available;
+  background:var(--bg);display:flex;align-items:flex-start;justify-content:center;
+  padding:calc(20px + var(--safe-top)) 20px calc(20px + var(--safe-bottom));
+  font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased;
+}
+.w{width:100%;max-width:520px;padding-top:10px}
+
+/* Header */
+.hdr{text-align:center;margin-bottom:32px;position:relative}
+.hdr h1{font-family:'Playfair Display',serif;font-size:28px;font-weight:500;color:var(--text);letter-spacing:-0.02em}
+.hdr .ln{width:40px;height:2px;background:var(--gold);margin:10px auto 6px;border-radius:1px}
+.hdr p{font-size:13px;color:var(--text-muted)}
+
+/* Gear */
+.gear{
+  position:absolute;top:4px;right:0;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--border);background:var(--card);color:var(--text-muted);
+  font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;box-shadow:0 1px 4px rgba(0,0,0,0.04);z-index:10;
+  -webkit-user-select:none;user-select:none;
+}
+.gear:active{transform:scale(0.93);background:var(--bg)}
+.gear.on{border-color:var(--gold);color:var(--gold);background:#FFF8EE}
+
+/* Settings */
+.stp{max-height:0;overflow:hidden;transition:max-height 0.4s ease,opacity 0.3s ease,margin 0.3s ease;opacity:0;margin-bottom:0}
+.stp.open{max-height:900px;opacity:1;margin-bottom:20px}
+.stc{
+  background:var(--card);border-radius:16px;padding:24px 20px;
+  border:1px solid var(--gold-light);box-shadow:0 2px 16px rgba(196,162,101,0.1);
+}
+.stt{font-family:'Playfair Display',serif;font-size:16px;font-weight:500;color:var(--text);margin-bottom:18px}
+.sr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 0;border-bottom:1px solid var(--border);gap:8px;flex-wrap:wrap;
+}
+.sr:last-of-type{border-bottom:none}
+.sl{font-size:13px;color:var(--text);font-weight:500}
+.sls{font-size:11px;color:var(--text-muted);margin-top:1px}
+.si{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.sin{
+  width:88px;padding:8px 10px;border-radius:8px;border:1.5px solid var(--border);
+  background:var(--bg);font-size:14px;font-family:'DM Mono',monospace;font-weight:500;
+  color:var(--text);text-align:right;outline:none;transition:border-color 0.2s;
+}
+.sin:focus{border-color:var(--gold)}
+.sin.sm{width:58px}
+.su{font-size:12px;color:var(--text-muted);font-family:'DM Mono',monospace}
+.rst{
+  margin-top:18px;width:100%;padding:11px;border-radius:10px;border:1px solid var(--border);
+  background:var(--bg);color:var(--text-muted);font-size:12px;font-weight:600;
+  font-family:'DM Sans',sans-serif;cursor:pointer;text-transform:uppercase;letter-spacing:0.04em;
+}
+.rst:active{background:var(--border)}
+
+/* Main card */
+.mc{
+  background:var(--card);border-radius:20px;padding:32px 28px;
+  box-shadow:0 4px 24px rgba(44,36,33,0.06),0 1px 4px rgba(44,36,33,0.04);
+  border:1px solid var(--border);
+}
+.lb{display:block;font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px}
+.ib{
+  display:flex;align-items:center;background:var(--bg);border-radius:12px;
+  border:1.5px solid var(--border);padding:14px 16px;transition:border-color 0.3s;
+}
+.ib:focus-within{border-color:var(--gold)}
+.ib .pf{font-size:16px;font-weight:500;color:var(--text-muted);margin-right:8px}
+.ib input{
+  flex:1;border:none;background:transparent;font-size:24px;
+  font-family:'DM Mono',monospace;font-weight:500;color:var(--text);
+  outline:none;text-align:right;width:100%;
+}
+@supports(-webkit-touch-callout:none){.ib input{font-size:16px}}
+
+/* Progress */
+.pls{display:flex;justify-content:space-between;margin:28px 0 6px}
+.pls span{font-size:11px;color:var(--text-muted);transition:all 0.4s}
+.pls span.a{color:var(--gold);font-weight:600}
+.pt{height:10px;border-radius:5px;background:var(--border);position:relative;overflow:hidden}
+.pf2{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--gold-light),var(--gold));transition:width 0.5s cubic-bezier(0.4,0,0.2,1)}
+.pf2.pm{background:linear-gradient(90deg,var(--gold),var(--premium-gold));box-shadow:0 0 12px var(--gold-light)}
+.pmk{position:absolute;top:0;bottom:0;width:2px;background:rgba(138,125,118,0.2)}
+.pmk.a{background:rgba(255,255,255,0.5)}
+
+/* Func */
+.fs{margin:24px 0 28px}
+.fc{display:flex;align-items:center;gap:12px}
+.fb{
+  width:44px;height:44px;border-radius:10px;border:1px solid var(--border);
+  background:var(--bg);color:var(--text);font-size:22px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all 0.2s;
+  user-select:none;-webkit-user-select:none;
+}
+.fb:active{background:var(--border);transform:scale(0.95)}
+.fn{font-size:22px;font-family:'DM Mono',monospace;font-weight:500;color:var(--text);min-width:40px;text-align:center}
+.dv{height:1px;background:var(--border);margin:0 -28px 24px}
+
+/* Meta cards */
+.mcs{display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+.mcd{padding:14px 18px;border-radius:12px;border:1px solid var(--border);background:var(--card);opacity:0.55;transition:all 0.4s;position:relative;overflow:hidden}
+.mcd.a{border:2px solid var(--gold);background:linear-gradient(135deg,#FFFDF9,#FFF8EE);opacity:1;transform:scale(1.02)}
+.mcd.a.p{border-color:var(--premium-gold);background:var(--premium)}
+.mcd .mr{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mcd .mn{font-size:13px;font-weight:700;color:var(--text-muted);letter-spacing:0.04em;text-transform:uppercase}
+.mcd.a .mn{color:var(--gold)}
+.mcd.a.p .mn{color:var(--premium-gold)}
+.mcd .md{font-size:12px;color:var(--text-muted);margin-top:2px}
+.mcd.a.p .md{color:#ccc}
+.mcd .mm{font-size:11px;font-family:'DM Mono',monospace;color:var(--text-muted);white-space:nowrap}
+.mcd.a .mm{color:var(--text)}
+.mcd.a.p .mm{color:#fff}
+.mcd .pg{display:none;position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,0.13),transparent)}
+.mcd.a.p .pg{display:block}
+
+/* Result */
+.rs{border-radius:16px;padding:24px 20px;text-align:center;transition:all 0.4s;border:1px solid var(--border);background:var(--bg)}
+.rs.hb{background:linear-gradient(135deg,#FFFDF9,#FFF6E8);border-color:var(--gold-light)}
+.rs.ip{background:var(--premium);border-color:rgba(212,175,55,0.27)}
+.rs .mt{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--gold);margin-bottom:4px}
+.rs.ip .mt{color:var(--premium-gold)}
+.rs .bl{font-size:12px;color:var(--text-muted)}
+.rs.ip .bl{color:#999}
+.rs .bv{font-size:18px;font-family:'DM Mono',monospace;font-weight:500;color:var(--text);margin-top:2px}
+.rs.ip .bv{color:#ddd}
+.rs .en{font-size:11px;color:var(--premium-gold);margin-top:4px;font-style:italic}
+.rs .rd{height:1px;background:var(--border);margin:16px 20px}
+.rs.ip .rd{background:#333}
+.rs .il{font-size:12px;color:var(--text-muted)}
+.rs.ip .il{color:#999}
+.rs .iv{font-size:36px;font-family:'Playfair Display',serif;font-weight:600;color:var(--gold);margin-top:4px;transition:transform 0.4s}
+.rs.ip .iv{color:var(--premium-gold)}
+.rs .iv.pop{transform:scale(1.06)}
+.rs .fm{margin-top:14px;padding:10px 14px;background:rgba(196,162,101,0.06);border-radius:8px;font-size:12px;font-family:'DM Mono',monospace;color:var(--text-muted);line-height:1.6;word-break:break-word}
+.rs.ip .fm{background:#2a2a2a;color:#888}
+.rs .nb{font-size:14px;color:var(--text-muted)}
+.rs .nbs{font-size:13px;color:var(--text-muted);margin-top:6px;opacity:0.7}
+.ft{text-align:center;font-size:11px;color:var(--text-muted);margin-top:20px;opacity:0.6}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="hdr">
+    <h1>Calculadora de Bônus</h1>
+    <div class="ln"></div>
+    <p>Camelie Dermatologia</p>
+    <div class="gear" id="gear" role="button" tabindex="0" aria-label="Configurações">&#9881;</div>
+  </div>
+
+  <!-- Settings -->
+  <div class="stp" id="stp">
+    <div class="stc">
+      <div class="stt">&#9881; Parâmetros das Metas</div>
+
+      <div class="sr">
+        <div><div class="sl">Meta 1</div><div class="sls">Mínimo &amp; percentual</div></div>
+        <div class="si">
+          <span class="su">R$</span>
+          <input class="sin" id="s1" inputmode="numeric">
+          <input class="sin sm" id="p1" inputmode="decimal">
+          <span class="su">%</span>
+        </div>
+      </div>
+
+      <div class="sr">
+        <div><div class="sl">Meta 2</div><div class="sls">Mínimo &amp; percentual</div></div>
+        <div class="si">
+          <span class="su">R$</span>
+          <input class="sin" id="s2" inputmode="numeric">
+          <input class="sin sm" id="p2" inputmode="decimal">
+          <span class="su">%</span>
+        </div>
+      </div>
+
+      <div class="sr">
+        <div><div class="sl">Meta 3</div><div class="sls">Mínimo &amp; percentual</div></div>
+        <div class="si">
+          <span class="su">R$</span>
+          <input class="sin" id="s3" inputmode="numeric">
+          <input class="sin sm" id="p3" inputmode="decimal">
+          <span class="su">%</span>
+        </div>
+      </div>
+
+      <div class="sr">
+        <div><div class="sl">Premium</div><div class="sls">Faturamento mínimo</div></div>
+        <div class="si">
+          <span class="su">R$</span>
+          <input class="sin" id="s4" inputmode="numeric">
+        </div>
+      </div>
+
+      <div class="sr">
+        <div><div class="sl">Bônus Extra</div><div class="sls">Valor adicional (premium)</div></div>
+        <div class="si">
+          <span class="su">R$</span>
+          <input class="sin" id="sx" inputmode="numeric">
+        </div>
+      </div>
+
+      <button class="rst" id="rst" type="button">Restaurar Padrão</button>
+    </div>
+  </div>
+
+  <div class="mc">
+    <div>
+      <label class="lb">Faturamento do Mês</label>
+      <div class="ib">
+        <span class="pf">R$</span>
+        <input type="text" id="fi" inputmode="numeric">
+      </div>
+      <div class="pls" id="pls"></div>
+      <div class="pt">
+        <div class="pf2" id="pf2"></div>
+        <div id="mks"></div>
+      </div>
+    </div>
+    <div class="fs">
+      <label class="lb" style="margin-bottom:10px">Número de Funcionárias</label>
+      <div class="fc">
+        <button class="fb" id="bm" type="button">−</button>
+        <span class="fn" id="fnum">5</span>
+        <button class="fb" id="bp" type="button">+</button>
+      </div>
+    </div>
+    <div class="dv"></div>
+    <div class="mcs" id="mcs"></div>
+    <div class="rs" id="rs"></div>
+  </div>
+  <p class="ft">Pagamento na primeira semana do mês seguinte</p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // === DEFAULTS ===
+  var D = {m1:150000,p1:1,m2:200000,p2:1.3,m3:250000,p3:1.5,m4:300000,ex:1000};
+  var C = {};
+  for(var k in D) C[k]=D[k];
+
+  var fat=250000, nf=5, lastMi=-1, sOpen=false;
+
+  // === HELPERS ===
+  function fc(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
+  function fi2(v){return v.toLocaleString("pt-BR",{minimumFractionDigits:2})}
+  function fI(v){return Math.round(v).toLocaleString("pt-BR")}
+  function fP(v){return v.toFixed(1).replace(".",",")}
+
+  // === PERSISTENCE (localStorage with fallback) ===
+  function save(){
+    try{
+      var same=true;
+      for(var k in D){if(C[k]!==D[k]){same=false;break;}}
+      if(same){try{localStorage.removeItem("camelie_cfg")}catch(e){}return;}
+      localStorage.setItem("camelie_cfg",JSON.stringify(C));
+    }catch(e){}
+  }
+  function load(){
+    try{
+      var s=localStorage.getItem("camelie_cfg");
+      if(s){var o=JSON.parse(s);for(var k in o){if(C.hasOwnProperty(k))C[k]=o[k];}}
+    }catch(e){}
+  }
+
+  // === BUILD METAS ===
+  function bm(){
+    return [
+      {n:"Sem Meta",min:0,pct:0,l:"Abaixo da Meta 1"},
+      {n:"Meta 1",min:C.m1,pct:C.p1/100,l:fP(C.p1)+"% do faturamento"},
+      {n:"Meta 2",min:C.m2,pct:C.p2/100,l:fP(C.p2)+"% do faturamento"},
+      {n:"Meta 3",min:C.m3,pct:C.p3/100,l:fP(C.p3)+"% do faturamento"},
+      {n:"Bônus Premium",min:C.m4,pct:C.p3/100,ex:C.ex,l:fP(C.p3)+"% + R$ "+fI(C.ex)}
+    ];
+  }
+
+  function gm(f,M){
+    for(var i=M.length-1;i>=0;i--){if(f>=M[i].min)return{n:M[i].n,min:M[i].min,pct:M[i].pct,ex:M[i].ex,l:M[i].l,i:i};}
+    return{n:M[0].n,min:0,pct:0,l:M[0].l,i:0};
+  }
+
+  // === RENDER ===
+  function render(){
+    var M=bm();
+    var th=[C.m1,C.m2,C.m3,C.m4];
+    var mx=C.m4*1.17;
+    var m=gm(fat,M);
+    var bolo=m.pct>0?fat*m.pct+(m.ex||0):0;
+    var bon=nf>0?bolo/nf:0;
+    var chg=m.i!==lastMi;
+    lastMi=m.i;
+
+    // Progress
+    var pc=Math.min((fat/mx)*100,100);
+    var pf=document.getElementById("pf2");
+    pf.style.width=pc+"%";
+    pf.className=fat>=C.m4?"pf2 pm":"pf2";
+
+    // Labels
+    var lh="";
+    for(var i=0;i<th.length;i++){
+      lh+='<span class="'+(fat>=th[i]?"a":"")+'">'+(th[i]/1000)+'k</span>';
+    }
+    document.getElementById("pls").innerHTML=lh;
+
+    // Markers
+    var mh="";
+    for(var i=0;i<th.length;i++){
+      var pos=(th[i]/mx)*100;
+      mh+='<div class="pmk '+(fat>=th[i]?"a":"")+'" style="position:absolute;left:'+pos+'%"></div>';
+    }
+    document.getElementById("mks").innerHTML=mh;
+
+    // Meta cards
+    var ch="";
+    for(var i=1;i<M.length;i++){
+      var x=M[i],a=m.i===i,p=x.n==="Bônus Premium";
+      ch+='<div class="mcd'+(a?" a":"")+(p?" p":"")+'">';
+      ch+='<div class="pg"></div><div class="mr"><div>';
+      ch+='<div class="mn">'+(p?"★ ":"")+x.n+'</div>';
+      ch+='<div class="md">'+x.l+'</div></div>';
+      ch+='<div class="mm">a partir de '+fc(x.min)+'</div></div></div>';
+    }
+    document.getElementById("mcs").innerHTML=ch;
+
+    // Result
+    var r=document.getElementById("rs");
+    if(m.i===0){
+      r.className="rs";
+      r.innerHTML='<p class="nb">Faturamento abaixo de '+fc(C.m1)+'</p><p class="nbs">Nenhum bônus atingido</p>';
+    }else{
+      var ip=m.i===4;
+      r.className="rs hb"+(ip?" ip":"");
+      var ps=(m.pct*100).toFixed(1).replace(".",",");
+      var f=m.ex
+        ?"("+fc(fat)+" × "+ps+"% + R$ "+fI(m.ex)+") ÷ "+nf
+        :fc(fat)+" × "+ps+"% ÷ "+nf;
+      var h='<div class="mt">'+m.n+'</div>';
+      h+='<div style="margin-bottom:16px"><span class="bl">Bolo Total</span>';
+      h+='<div class="bv">'+fc(bolo)+'</div>';
+      if(m.ex)h+='<div class="en">inclui R$ '+fI(m.ex)+' extra premium</div>';
+      h+='</div><div class="rd"></div>';
+      h+='<span class="il">Bônus Individual ('+nf+' funcionárias)</span>';
+      h+='<div class="iv" id="iv">'+fc(bon)+'</div>';
+      h+='<div class="fm">'+f+'</div>';
+      r.innerHTML=h;
+      if(chg){
+        requestAnimationFrame(function(){
+          var e=document.getElementById("iv");
+          if(e){e.classList.add("pop");setTimeout(function(){e.classList.remove("pop")},500);}
+        });
+      }
+    }
+  }
+
+  // === SETTINGS UI ===
+  function parseMoney(el){var v=el.value.replace(/[^\d]/g,"");return v?parseInt(v,10):0;}
+  function parsePct(el){var v=el.value.replace(",",".").replace(/[^0-9.]/g,"");return v?parseFloat(v):0;}
+
+  function syncUI(){
+    document.getElementById("s1").value=fI(C.m1);
+    document.getElementById("p1").value=fP(C.p1);
+    document.getElementById("s2").value=fI(C.m2);
+    document.getElementById("p2").value=fP(C.p2);
+    document.getElementById("s3").value=fI(C.m3);
+    document.getElementById("p3").value=fP(C.p3);
+    document.getElementById("s4").value=fI(C.m4);
+    document.getElementById("sx").value=fI(C.ex);
+  }
+
+  function readUI(){
+    C.m1=parseMoney(document.getElementById("s1"));
+    C.p1=parsePct(document.getElementById("p1"));
+    C.m2=parseMoney(document.getElementById("s2"));
+    C.p2=parsePct(document.getElementById("p2"));
+    C.m3=parseMoney(document.getElementById("s3"));
+    C.p3=parsePct(document.getElementById("p3"));
+    C.m4=parseMoney(document.getElementById("s4"));
+    C.ex=parseMoney(document.getElementById("sx"));
+    save();
+    render();
+  }
+
+  // === INIT ===
+  load();
+
+  document.addEventListener("DOMContentLoaded",function(){
+    syncUI();
+    render();
+
+    // Faturamento
+    var fiEl=document.getElementById("fi");
+    fiEl.value=fi2(fat);
+    fiEl.addEventListener("input",function(){
+      var v=this.value.replace(/[^\d]/g,"");
+      if(!v){fat=0;this.value="";render();return;}
+      fat=parseInt(v,10)/100;
+      this.value=fi2(fat);
+      render();
+    });
+    fiEl.addEventListener("focus",function(){this.select()});
+
+    // Func buttons
+    document.getElementById("bm").addEventListener("click",function(){
+      if(nf>1){nf--;document.getElementById("fnum").textContent=nf;render();}
+    });
+    document.getElementById("bp").addEventListener("click",function(){
+      nf++;document.getElementById("fnum").textContent=nf;render();
+    });
+
+    // Gear toggle
+    document.getElementById("gear").addEventListener("click",function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      sOpen=!sOpen;
+      document.getElementById("stp").classList.toggle("open",sOpen);
+      this.classList.toggle("on",sOpen);
+    });
+
+    // Settings inputs - money
+    ["s1","s2","s3","s4","sx"].forEach(function(id){
+      var el=document.getElementById(id);
+      el.addEventListener("input",function(){readUI()});
+      el.addEventListener("blur",function(){this.value=fI(parseMoney(this))});
+      el.addEventListener("focus",function(){this.select()});
+    });
+
+    // Settings inputs - pct
+    ["p1","p2","p3"].forEach(function(id){
+      var el=document.getElementById(id);
+      el.addEventListener("input",function(){readUI()});
+      el.addEventListener("blur",function(){this.value=fP(parsePct(this))});
+      el.addEventListener("focus",function(){this.select()});
+    });
+
+    // Reset
+    document.getElementById("rst").addEventListener("click",function(){
+      for(var k in D) C[k]=D[k];
+      syncUI();save();render();
+    });
+  });
+})();
+</script>
+</body>
+</html>
